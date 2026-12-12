@@ -52,10 +52,23 @@ namespace MEROptimizer
         public override string Description { get; } = "Meant to optimize MapEditorReborn primitives by making them client sided + Providing an API to spawn & handle client side primitives.";
         public override Version Version { get; } = new Version(2, 0, 8, 0);
 
-        public override Version RequiredApiVersion { get; } = new Version(LabApiProperties.CompiledVersion);
+        public override Version RequiredApiVersion { get; } = ParseApiVersion(LabApiProperties.CompiledVersion);
 
         public static Application.MEROptimizer merOptimizer;
         private static Dictionary<PrimitiveToyType, Mesh> PrimitiveToyToMesh;
+
+        private static Version ParseApiVersion(string version)
+        {
+            string numeric = version.TrimStart('v', 'V');
+            int suffixStart = numeric.IndexOfAny(new[] { '-', '+' });
+            if (suffixStart >= 0)
+            {
+                numeric = numeric.Substring(0, suffixStart);
+            }
+
+            return Version.Parse(numeric);
+        }
+
         public override void Enable()
         {
             merOptimizer = new Application.MEROptimizer();
