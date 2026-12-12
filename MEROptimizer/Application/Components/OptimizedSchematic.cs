@@ -125,8 +125,7 @@ namespace MEROptimizer.Application.Components
                         Vector3 centerPos = closestFromCenterPrimitive.position;
 
                         // Keep all of the primitives where their distance correspond
-                        sortedPrimitiveByCluster.RemoveAll(p =>
-                        Vector3.Distance(p.position, centerPos) > maxDistanceForPrimitiveCluster);
+                        sortedPrimitiveByCluster.RemoveAll(p => Vector3.Distance(p.position, centerPos) > maxDistanceForPrimitiveCluster);
 
                         // Remove excess primitives based on config
                         if (sortedPrimitiveByCluster.Count > maxPrimitivesPerCluster)

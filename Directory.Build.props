@@ -29,6 +29,9 @@
 		<Reference Include="Northwood.SCPSL">
 			<HintPath>$(RepoReferences)Northwood.SCPSL-publicized.dll</HintPath>
 		</Reference>
+		<Reference Include="ProjectMER">
+			<HintPath>$(RepoReferences)PluginAPI\MER\ProjectMER.dll</HintPath>
+		</Reference>
 		<Reference Include="DigitalDust">
 			<HintPath>$(RepoReferences)DigitalDust.dll</HintPath> 
 		</Reference>
