@@ -90,14 +90,12 @@ namespace MEROptimizer.Application.Components
 
           spawning = true;
         }
-
       }
 
       if (!insidePlayers.Contains(player))
       {
         insidePlayers.Add(player);
       }
-
     }
 
     public void Update()
@@ -109,7 +107,6 @@ namespace MEROptimizer.Application.Components
         updatePassed++;
         if (updatePassed < numberOfPrimitivePerSpawn) return;
         updatePassed = 0;
-
       }
 
       if (awaitingSpawn.Count == 0)
@@ -144,7 +141,6 @@ namespace MEROptimizer.Application.Components
             prim.SpawnClientPrimitive(p);
           }
         }
-
       }
     }
     public void OnTriggerExit(Collider collider)
@@ -164,23 +160,18 @@ namespace MEROptimizer.Application.Components
 
       if (player.Role == PlayerRoles.RoleTypeId.Filmmaker) return;
 
-
       awaitingSpawn.Remove(player);
 
       UnspawnFor(player);
 
       insidePlayers.Remove(player);
-
     }
-
-    
 
     public void SpawnFor(Player player)
     {
       if (player == null || player.IsNpc) return;
       foreach (ClientSidePrimitive primitive in primitives)
       {
-
         primitive.SpawnClientPrimitive(player);
       }
     }

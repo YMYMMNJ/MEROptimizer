@@ -10,7 +10,6 @@ namespace MEROptimizer.Application.Components
 {
   public class PlayerTrigger : MonoBehaviour
   {
-
     public Player player { get; set; }
 
     private Vector3 offset { get; set; }
@@ -19,7 +18,6 @@ namespace MEROptimizer.Application.Components
     {
       offset = new Vector3(0, 2000, 0);
     }
-
 
     public void Update()
     {
@@ -31,7 +29,5 @@ namespace MEROptimizer.Application.Components
 
       this.transform.position = player.ReferenceHub.transform.position + offset;
     }
-
-
   }
 }

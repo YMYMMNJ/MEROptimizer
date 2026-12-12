@@ -1,4 +1,4 @@
-using AdminToys;
+﻿using AdminToys;
 using Logger = LabApi.Features.Console.Logger;
 using PrimitiveObjectToy = AdminToys.PrimitiveObjectToy;
 using LabApi.Events.Arguments.PlayerEvents;
@@ -92,11 +92,9 @@ namespace MEROptimizer.Application
       LabApi.Events.Handlers.ServerEvents.WaitingForPlayers += OnWaitingForPlayers;
 #endif
 
-
       // MER Events
       ProjectMER.Events.Handlers.Schematic.SchematicSpawned += OnSchematicSpawned;
       ProjectMER.Events.Handlers.Schematic.SchematicDestroyed += OnSchematicDestroyed;
-
     }
 
     public void Unload()
@@ -122,7 +120,6 @@ namespace MEROptimizer.Application
       Clear();
     }
 
-
     // ---------------------- Private methods
 
     public static void Debug(string message)
@@ -144,7 +141,6 @@ namespace MEROptimizer.Application
     Dictionary<PrimitiveObjectToy, bool> GetPrimitivesToOptimize(Transform parent, List<Transform> parentToExclude,
       Dictionary<PrimitiveObjectToy, bool> primitives = null, bool clusterChilds = true)
     {
-
       if (primitives == null) primitives = new Dictionary<PrimitiveObjectToy, bool>();
 
       for (int i = 0; i < parent.childCount; i++)
@@ -166,7 +162,6 @@ namespace MEROptimizer.Application
 
         if (child.TryGetComponent(out PrimitiveObjectToy primitive))
         {
-
           if (excludedNames.Any(n => primitive.name.ToLower().Contains(n.ToLower())))
           {
             continue;
@@ -227,7 +222,7 @@ namespace MEROptimizer.Application
     }
 
     private void OnSpawned(PlayerSpawnedEventArgs ev)
-    { 
+    {
       OnPlayerSpawned(ev.Player);
     }
 
@@ -244,17 +239,17 @@ namespace MEROptimizer.Application
 
       foreach (GameObject prefab in NetworkClient.prefabs.Values)
       {
-          if (prefab.TryGetComponent<PrimitiveObjectToy>(out _))
-          {
-              PrimitiveAssetId = prefab.GetComponent<NetworkIdentity>().assetId;
-              Logger.Debug("PrimitiveObjectToy AssetId successfully found.");
-              break;
-          }
+        if (prefab.TryGetComponent<PrimitiveObjectToy>(out _))
+        {
+          PrimitiveAssetId = prefab.GetComponent<NetworkIdentity>().assetId;
+          Logger.Debug("PrimitiveObjectToy AssetId successfully found.");
+          break;
+        }
       }
 
       if (PrimitiveAssetId == 0)
       {
-          Logger.Error("Could not find the PrimitiveObjectToy prefab! Client-side primitives will fail to spawn.");
+        Logger.Error("Could not find the PrimitiveObjectToy prefab! Client-side primitives will fail to spawn.");
       }
     }
 
@@ -272,7 +267,6 @@ namespace MEROptimizer.Application
       playerTrigger.AddComponent<BoxCollider>().size = new Vector3(1, 2, 1); // epic representation of a player's hitbox
 
       playerTrigger.AddComponent<PlayerTrigger>().player = player;
-
     }
     private void OnPlayerJoined(Player player)
     {
@@ -312,7 +306,6 @@ namespace MEROptimizer.Application
       }
       else
       {
-
         // just spawned as a spectator, we spawn all clusters primitives for him
         if (player.Role == RoleTypeId.Scp079 || (player.Role == RoleTypeId.Spectator || player.Role == RoleTypeId.Overwatch) && !shouldSpectatorsBeAffectedByPDS)
         {
@@ -341,14 +334,12 @@ namespace MEROptimizer.Application
               }
             }
           });
-
         }
         if (!ShouldTutorialsBeAffectedByDistanceSpawning && player.Role == RoleTypeId.Tutorial)
         {
           Timing.CallDelayed(.5f, () =>
           {
-
-            if (player!= null && player.Role == RoleTypeId.Tutorial)
+            if (player != null && player.Role == RoleTypeId.Tutorial)
             {
               foreach (OptimizedSchematic schematic in optimizedSchematics.Where(s => s != null && s.schematic != null))
               {
@@ -366,7 +357,6 @@ namespace MEROptimizer.Application
                     cluster.awaitingSpawn.Add(player, cluster.primitives.ToList());
                     cluster.spawning = true;
                   }
-
                 }
               }
             }
@@ -384,7 +374,6 @@ namespace MEROptimizer.Application
               {
                 cluster.UnspawnFor(player);
               }
-
             }
           }
 
@@ -410,16 +399,13 @@ namespace MEROptimizer.Application
                       cluster.awaitingSpawn.Add(player, cluster.primitives.ToList());
                       cluster.spawning = true;
                     }
-
                   }
                 }
               }
             });
           }
         }
-
       }
-
     }
 
     private void OnPlayerChangedSpectator(Player player, Player oldTarget, Player newTarget)
@@ -449,7 +435,6 @@ namespace MEROptimizer.Application
 
     private void OnSchematicSpawned(SchematicSpawnedEventArgs ev)
     {
-
       if (isDynamiclyDisabled)
       {
         Logger.Warn($"Skipping the optimisation of {ev.Schematic.name} because the plugin is dynamicly disabled by command (mero.disable)");
@@ -471,8 +456,6 @@ namespace MEROptimizer.Application
         parentsToExlude.Add(anim.transform);
       }
 
-
-
       Dictionary<PrimitiveObjectToy, bool> primitivesToOptimize = GetPrimitivesToOptimize(ev.Schematic.transform, parentsToExlude);
 
       if (primitivesToOptimize == null || primitivesToOptimize.IsEmpty()) return;
@@ -492,7 +475,6 @@ namespace MEROptimizer.Application
         PrimitiveType primitiveType = primitive.PrimitiveType;
         Color color = primitive.NetworkMaterialColor;
         PrimitiveFlags primitiveFlags = primitive.PrimitiveFlags;
-
 
         // store the data about the primitive
         clientSidePrimitive.Add(new ClientSidePrimitive(position, rotation, scale, primitiveType, color, primitiveFlags), primitivesToOptimize[primitive]);
@@ -534,8 +516,6 @@ namespace MEROptimizer.Application
 
       optimizedSchematics.Add(schematic);
 
-
-
       if (ev.Schematic == null) return;
 
       foreach (PrimitiveObjectToy primitive in primitivesToDestroy)
@@ -546,7 +526,6 @@ namespace MEROptimizer.Application
       }
       Timing.CallDelayed(1f, () =>
       {
-
         if (ev.Schematic == null || schematic == null) return;
         schematic.schematicServerSidePrimitiveCount = ev.Schematic.GetComponentsInChildren<PrimitiveObjectToy>().Where(p => p != null).Count();
         schematic.schematicServerSidePrimitiveEmptiesCount = ev.Schematic.GetComponentsInChildren<PrimitiveObjectToy>().Where(p => p != null && p.PrimitiveFlags == PrimitiveFlags.None).Count();
@@ -554,9 +533,7 @@ namespace MEROptimizer.Application
       });
 
       //DestroyPrimitives(ev.Schematic, primitivesToDestroy);
-
     }
-
 
     private void OnSchematicDestroyed(SchematicDestroyedEventArgs ev)
     {
@@ -569,6 +546,5 @@ namespace MEROptimizer.Application
         }
       }
     }
-
   }
 }

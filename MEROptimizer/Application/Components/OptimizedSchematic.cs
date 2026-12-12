@@ -47,8 +47,6 @@ namespace MEROptimizer.Application.Components
       bool doClusters = false, float distance = 50, List<string> excludedUnspawnObjects = null, float maxDistanceForPrimitiveCluster = 2.5f,
       int maxPrimitivesPerCluster = 100)
     {
-
-
       this.schematic = schematic;
       this.colliders = colliders;
       spawnTime = DateTime.Now;
@@ -59,7 +57,6 @@ namespace MEROptimizer.Application.Components
       primitiveClusters = new List<PrimitiveCluster>();
 
       GenerateClustersAndSpawn(doClusters, primitives, distance, excludedUnspawnObjects, maxDistanceForPrimitiveCluster, maxPrimitivesPerCluster);
-
     }
 
     private void GenerateClustersAndSpawn(bool doClusters, Dictionary<ClientSidePrimitive, bool> primitives,
@@ -74,7 +71,6 @@ namespace MEROptimizer.Application.Components
       }
       else
       {
-
         // Remove non clustered primitives and big objects
         foreach (ClientSidePrimitive primitive in primitives.Keys.ToList())
         {
@@ -100,7 +96,6 @@ namespace MEROptimizer.Application.Components
 
         if (!primitives.IsEmpty())
         {
-
           // Calculate the center of the schematic, where the first cluster will spawn
           Vector3 center3D = Vector3.zero;
           foreach (ClientSidePrimitive p in primitives.Keys)
@@ -121,7 +116,6 @@ namespace MEROptimizer.Application.Components
           // Creates clusters, add the primitives to the clusters until all clusters are generated
           while (sortedPrimitives.Count > 0)
           {
-
             ClientSidePrimitive closestFromCenterPrimitive = sortedPrimitives.First();
 
             List<ClientSidePrimitive> clusterPrimitives = new List<ClientSidePrimitive>() { closestFromCenterPrimitive };
@@ -140,7 +134,6 @@ namespace MEROptimizer.Application.Components
               sortedPrimitiveByCluster = sortedPrimitiveByCluster.OrderBy(s => Vector3.Distance(s.position, centerPos)).ToList();
               sortedPrimitiveByCluster.RemoveRange(maxPrimitivesPerCluster, sortedPrimitiveByCluster.Count - maxPrimitivesPerCluster);
             }
-
 
             clusterPrimitives.AddRange(sortedPrimitiveByCluster);
 
@@ -194,12 +187,10 @@ namespace MEROptimizer.Application.Components
         primitive.SpawnForEveryone();
       }
 
-
       // Spawn clusters for custom chiantos roles
 
       Timing.CallDelayed(.5f, () =>
       {
-
         if (this == null) return;
 
         foreach (Player player in Player.List.Where(p => p != null && !p.IsNpc))
@@ -224,7 +215,6 @@ namespace MEROptimizer.Application.Components
             shouldSpawn = true;
           }
 
-
           if (shouldSpawn)
           {
             foreach (PrimitiveCluster cluster in primitiveClusters)
@@ -240,7 +230,6 @@ namespace MEROptimizer.Application.Components
                 cluster.spawning = true;
               }
             }
-
           }
         }
       });
@@ -270,8 +259,6 @@ namespace MEROptimizer.Application.Components
         primitive.DestroyClientPrimitive(player);
       }
     }
-
-
 
     public void SpawnClientPrimitivesToAll()
     {

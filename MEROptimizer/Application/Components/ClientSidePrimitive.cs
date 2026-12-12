@@ -26,7 +26,6 @@ namespace MEROptimizer.Application.Components
 
     public uint netId { get; set; }
 
-
     public ClientSidePrimitive(Vector3 position, Quaternion rotation, Vector3 scale, PrimitiveType primitiveType, Color color, PrimitiveFlags primitiveFlags)
     {
       this.position = position;
@@ -67,12 +66,11 @@ namespace MEROptimizer.Application.Components
         payload = writer.ToArraySegment()
       };
 
-            NetworkWriterPool.Return(writer);
-            destroyMessage = new ObjectDestroyMessage()
+      NetworkWriterPool.Return(writer);
+      destroyMessage = new ObjectDestroyMessage()
       {
         netId = netId,
       };
-
     }
 
     public void DestroyForEveryone()

@@ -56,7 +56,6 @@ namespace MEROptimizer.Application.Commands
             cluster.HideRadius(player);
           }
         }
-
       }
       response = $"Succesfully hidden all of the optimized schematics !";
 

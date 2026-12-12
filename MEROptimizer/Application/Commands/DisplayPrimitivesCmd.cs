@@ -69,7 +69,6 @@ namespace MEROptimizer.Application.Commands
         });
       }
 
-
       response = $"Succesfully {(display ? "displayed(.5 seconds delay)" : "hidden")} all of the optimized schematics !";
 
       return true;
