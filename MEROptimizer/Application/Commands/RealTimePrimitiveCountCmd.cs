@@ -8,41 +8,41 @@ using System.Text;
 
 namespace MEROptimizer.Application.Commands
 {
-  [CommandHandler(typeof(RemoteAdminCommandHandler))]
-  public class RealTimePrimitiveCountCmd : ICommand
-  {
-    public string Command { get; } = "mero.realtimedisplay";
-
-    public string[] Aliases { get; } = new string[] { "mero.rtdp" };
-
-    public string Description { get; } = "Displays (or remove) the total count of primitives currently loaded to you every seconds, doesn't work for whitelisted roles";
-
-    public bool Execute(ArraySegment<string> arguments, ICommandSender sender, out string response)
+    [CommandHandler(typeof(RemoteAdminCommandHandler))]
+    public class RealTimePrimitiveCountCmd : ICommand
     {
-      if (!Player.TryGet(sender, out Player player))
-      {
-        response = $"You must be an active player to execute this command !";
-        return false;
-      }
+        public string Command { get; } = "mero.realtimedisplay";
 
-      bool hasComponent = false;
+        public string[] Aliases { get; } = new string[] { "mero.rtdp" };
 
-      PlayerDisplayHint playerDisplayHint = player.GameObject.GetComponent<PlayerDisplayHint>();
+        public string Description { get; } = "Displays (or remove) the total count of primitives currently loaded to you every seconds, doesn't work for whitelisted roles";
 
-      hasComponent = playerDisplayHint != null;
+        public bool Execute(ArraySegment<string> arguments, ICommandSender sender, out string response)
+        {
+            if (!Player.TryGet(sender, out Player player))
+            {
+                response = $"You must be an active player to execute this command !";
+                return false;
+            }
 
-      if (!hasComponent)
-      {
-        player.GameObject.AddComponent<PlayerDisplayHint>().player = player;
-      }
-      else
-      {
-        playerDisplayHint.RemoveComponent();
-      }
+            bool hasComponent = false;
 
-      response = $"{(hasComponent ? "Removed your constant primitive count display !" : "Adding a constant primitive count display !")}";
+            PlayerDisplayHint playerDisplayHint = player.GameObject.GetComponent<PlayerDisplayHint>();
 
-      return true;
+            hasComponent = playerDisplayHint != null;
+
+            if (!hasComponent)
+            {
+                player.GameObject.AddComponent<PlayerDisplayHint>().player = player;
+            }
+            else
+            {
+                playerDisplayHint.RemoveComponent();
+            }
+
+            response = $"{(hasComponent ? "Removed your constant primitive count display !" : "Adding a constant primitive count display !")}";
+
+            return true;
+        }
     }
-  }
 }

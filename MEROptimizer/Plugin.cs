@@ -1,4 +1,4 @@
-﻿// #DivaDevs (ﾉ>ω<)ﾉ*✲ﾟ*｡✲ﾟ 
+﻿// #DivaDevs (ﾉ>ω<)ﾉ*✲ﾟ*｡✲ﾟ
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -6,7 +6,6 @@ using System.Text;
 using System.Threading.Tasks;
 using AdminToys;
 using FastResources;
-
 
 #if EXILED
 using Exiled.API.Enums;
@@ -18,31 +17,31 @@ using UnityEngine;
 namespace MEROptimizer
 {
 #if EXILED
-  public class Plugin : Exiled.API.Features.Plugin<Config>
-  {
-    public override string Name => "MEROptimizer";
-    public override string Author => "Math";
-    public override string Prefix => "mero";
-    public override PluginPriority Priority { get; } = PluginPriority.Low;
-
-    public static Application.MEROptimizer merOptimizer;
-
-    public override void OnEnabled()
+    public class Plugin : Exiled.API.Features.Plugin<Config>
     {
-      merOptimizer = new Application.MEROptimizer();
-      merOptimizer.Load(Config);
+        public override string Name => "MEROptimizer";
+        public override string Author => "Math";
+        public override string Prefix => "mero";
+        public override PluginPriority Priority { get; } = PluginPriority.Low;
 
-      base.OnEnabled();
+        public static Application.MEROptimizer merOptimizer;
+
+        public override void OnEnabled()
+        {
+            merOptimizer = new Application.MEROptimizer();
+            merOptimizer.Load(Config);
+
+            base.OnEnabled();
+        }
+
+        public override void OnDisabled()
+        {
+            merOptimizer?.Unload();
+            merOptimizer = null;
+
+            base.OnDisabled();
+        }
     }
-
-    public override void OnDisabled()
-    {
-      merOptimizer?.Unload();
-      merOptimizer = null;
-
-      base.OnDisabled();
-    }
-  }
 
 #else
     public class Plugin : LabApi.Loader.Features.Plugins.Plugin<Config>
@@ -83,4 +82,3 @@ namespace MEROptimizer
 
 #endif
 }
-
