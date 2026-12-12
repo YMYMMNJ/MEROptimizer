@@ -191,7 +191,7 @@ namespace MEROptimizer.Application.Components
 
       awaitingSpawn.Remove(player);
 
-      List<Player> spectatingPlayers = player.CurrentSpectators;
+      IEnumerable<Player> spectatingPlayers = player.CurrentSpectators;
       foreach (ClientSidePrimitive primitive in primitives)
       {
         primitive.DestroyClientPrimitive(player);

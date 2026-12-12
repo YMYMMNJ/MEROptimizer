@@ -510,7 +510,7 @@ namespace MEROptimizer.Application
           collider.gameObject.layer = (color.a < 1 ? LayerMask.NameToLayer("Glass") : 0);
 
           MeshCollider meshCollider = collider.AddComponent<MeshCollider>();
-          meshCollider.sharedMesh = PrimitiveObjectToy.PrimitiveTypeToMesh[primitiveType];
+          meshCollider.sharedMesh = Plugin.GetPrimitiveTypeToMesh(primitiveType);
 
           if (meshCollider != null) serverSideColliders.Add(meshCollider);
           else UnityEngine.Object.Destroy(collider);
