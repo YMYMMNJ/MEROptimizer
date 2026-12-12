@@ -28,10 +28,11 @@
 		</Reference>
 		<Reference Include="Northwood.SCPSL">
 			<HintPath>$(RepoReferences)Northwood.SCPSL-publicized.dll</HintPath>
-		</Reference>
-		<Reference Include="ProjectMER">
-			<HintPath>$(RepoReferences)PluginAPI\MER\ProjectMER.dll</HintPath>
-		</Reference>
+		</Reference>	
+		<Reference Include="MER">
+			<HintPath>$(RepoReferences)\PluginAPI\MER\MER.dll</HintPath>
+		</Reference>	
+		
 		<Reference Include="DigitalDust">
 			<HintPath>$(RepoReferences)DigitalDust.dll</HintPath> 
 		</Reference>
