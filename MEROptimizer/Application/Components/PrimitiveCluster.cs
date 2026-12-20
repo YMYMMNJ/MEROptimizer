@@ -46,7 +46,7 @@ namespace MEROptimizer.Application.Components
 
             float radius = this.GetComponent<SphereCollider>().radius;
             displayClusterPrimitive = new ClientSidePrimitive(this.transform.position - new Vector3(0, 2000, 0),
-                this.transform.rotation, Vector3.one * (radius), PrimitiveType.Sphere, new Color(1, 0, 1, .4f), PrimitiveFlags.Visible);
+                this.transform.rotation, Vector3.one * (radius), PrimitiveToyType.Sphere, new Color(1, 0, 1, .4f), PrimitiveFlags.Visible);
         }
 
         public void OnDestroy()

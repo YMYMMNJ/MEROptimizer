@@ -15,9 +15,7 @@ using System.Xml.Linq;
 using UnityEngine;
 using UnityEngine.Assertions.Must;
 using LabApi.Features.Wrappers;
-using ProjectMER.Events.Arguments;
-using ProjectMER.Features.Objects;
-using ProjectMER.Events.Handlers;
+using MER.Events.Arguments;
 #if EXILED
 using Exiled.Events.EventArgs.Player;
 #endif
@@ -93,8 +91,8 @@ namespace MEROptimizer.Application
 #endif
 
             // MER Events
-            ProjectMER.Events.Handlers.Schematic.SchematicSpawned += OnSchematicSpawned;
-            ProjectMER.Events.Handlers.Schematic.SchematicDestroyed += OnSchematicDestroyed;
+            MER.Events.Handlers.Schematic.SchematicSpawned += OnSchematicSpawned;
+            MER.Events.Handlers.Schematic.SchematicDestroyed += OnSchematicDestroyed;
         }
 
         public void Unload()
@@ -114,9 +112,9 @@ namespace MEROptimizer.Application
 
             // MER Events
 
-            ProjectMER.Events.Handlers.Schematic.SchematicSpawned -= OnSchematicSpawned;
-            ProjectMER.Events.Handlers.Schematic.SchematicDestroyed -= OnSchematicDestroyed;
-
+            MER.Events.Handlers.Schematic.SchematicSpawned -= OnSchematicSpawned;
+            MER.Events.Handlers.Schematic.SchematicDestroyed -= OnSchematicDestroyed;
+                
             Clear();
         }
 
@@ -472,7 +470,7 @@ namespace MEROptimizer.Application
                 Vector3 position = primitive.transform.position;
                 Quaternion rotation = primitive.transform.rotation;
                 Vector3 scale = primitive.transform.lossyScale;
-                PrimitiveType primitiveType = primitive.PrimitiveType;
+                PrimitiveToyType primitiveType = primitive.PrimitiveType;
                 Color color = primitive.NetworkMaterialColor;
                 PrimitiveFlags primitiveFlags = primitive.PrimitiveFlags;
 
@@ -526,10 +524,11 @@ namespace MEROptimizer.Application
             }
             Timing.CallDelayed(1f, () =>
             {
-                if (ev.Schematic == null || schematic == null) return;
+                if (ev.Schematic == null || schematic == null) 
+                    return;
+
                 schematic.schematicServerSidePrimitiveCount = ev.Schematic.GetComponentsInChildren<PrimitiveObjectToy>().Where(p => p != null).Count();
                 schematic.schematicServerSidePrimitiveEmptiesCount = ev.Schematic.GetComponentsInChildren<PrimitiveObjectToy>().Where(p => p != null && p.PrimitiveFlags == PrimitiveFlags.None).Count();
-
             });
 
             //DestroyPrimitives(ev.Schematic, primitivesToDestroy);

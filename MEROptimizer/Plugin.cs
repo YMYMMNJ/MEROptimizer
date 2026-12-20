@@ -52,7 +52,6 @@ namespace MEROptimizer
         public override Version Version { get; } = new Version(2, 0, 9, 0);
 
         public override Version RequiredApiVersion { get; } = new Version(LabApiProperties.CompiledVersion);
-        //public override Version RequiredApiVersion { get; } = new Version("1.1.7");
 
         public static Application.MEROptimizer merOptimizer;
         private static Dictionary<PrimitiveToyType, Mesh> PrimitiveToyToMesh;

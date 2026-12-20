@@ -16,7 +16,7 @@ namespace MEROptimizer.Application.Components
         public Vector3 position { get; set; }
         public Quaternion rotation { get; set; }
         public Vector3 scale { get; set; }
-        public PrimitiveType primitiveType { get; set; }
+        public PrimitiveToyType primitiveType { get; set; }
         public Color color { get; set; }
         public PrimitiveFlags primitiveFlags { get; set; }
 
@@ -26,7 +26,7 @@ namespace MEROptimizer.Application.Components
 
         public uint netId { get; set; }
 
-        public ClientSidePrimitive(Vector3 position, Quaternion rotation, Vector3 scale, PrimitiveType primitiveType, Color color, PrimitiveFlags primitiveFlags)
+        public ClientSidePrimitive(Vector3 position, Quaternion rotation, Vector3 scale, PrimitiveToyType primitiveType, Color color, PrimitiveFlags primitiveFlags)
         {
             this.position = position;
             this.rotation = rotation;
@@ -83,7 +83,8 @@ namespace MEROptimizer.Application.Components
 
         public void DestroyClientPrimitive(Player target)
         {
-            if (target == null || target.IsHost) return; // DO NOT SEND THIS TO THE DEDICATED OTHERWISE EVERYTHING WILL BROKE TRUST ME I LOST 3 MONTHS OF MY LIFE BECAUSE OF THIS
+            if (target == null || target.IsHost)
+                return; // DO NOT SEND THIS TO THE DEDICATED OTHERWISE EVERYTHING WILL BROKE TRUST ME I LOST 3 MONTHS OF MY LIFE BECAUSE OF THIS
 
             target.Connection?.Send(destroyMessage);
         }
@@ -98,7 +99,8 @@ namespace MEROptimizer.Application.Components
 
         public void SpawnClientPrimitive(Player target)
         {
-            if (target == null || target.IsHost) return; // DO NOT SEND THIS TO THE DEDICATED OTHERWISE EVERYTHING WILL BROKE TRUST ME I LOST 3 MONTHS OF MY LIFE BECAUSE OF THIS
+            if (target == null || target.IsHost)
+                return; // DO NOT SEND THIS TO THE DEDICATED OTHERWISE EVERYTHING WILL BROKE TRUST ME I LOST 3 MONTHS OF MY LIFE BECAUSE OF THIS
 
             target.Connection?.Send(spawnMessage);
         }
