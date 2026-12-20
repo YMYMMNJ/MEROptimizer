@@ -63,7 +63,7 @@ namespace MEROptimizer.Application.Components
                 position = position,
                 rotation = rotation,
                 scale = scale,
-                payload = writer.ToArraySegment()
+                payload = new ArraySegment<byte>(writer.ToArray())
             };
 
             NetworkWriterPool.Return(writer);
